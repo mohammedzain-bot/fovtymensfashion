@@ -88,15 +88,17 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* SECTION 1: Full-Bleed Hero Showcase Carousel */}
-      <section className="relative h-[78vh] sm:h-[85vh] lg:h-[88vh] bg-white border-b border-[#DCE5F0] overflow-hidden">
+      <section className="relative h-[68vh] sm:h-[82vh] lg:h-[88vh] w-full bg-white border-b border-[#DCE5F0] overflow-hidden">
         <Link
           to={`/products/${currentSlide.productId}`}
           className="block w-full h-full"
           aria-label={currentSlide.title}
         >
           <ImagePlaceholder
+            src={currentSlide.image}
             alt={currentSlide.title}
             label={currentSlide.slotLabel}
+            className="w-full h-full object-cover object-center"
           />
         </Link>
 

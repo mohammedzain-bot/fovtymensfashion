@@ -18,45 +18,50 @@ export interface HeroSlide {
   title: string;
   priceInr: number;
   productId: string;
+  image: string;
   slotLabel: string;
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    eyebrow: "FOVTY • MEN'S PANTS",
-    subtitle: '14oz Japanese Selvedge • Chain-Stitched Hem',
-    title: 'THE RAW INDIGO SELVEDGE DENIM',
-    priceInr: 6499,
-    productId: 'prod-m1',
-    slotLabel: 'Hero Slide 01 — Raw Indigo Selvedge Pants',
+    eyebrow: "FOVTY • MEN'S SHIRT",
+    subtitle: 'Sky Blue Embroidered Poplin • Button-Down Collar',
+    title: 'SKY BLUE EMBROIDERED SHIRT',
+    priceInr: 2499,
+    productId: 'prod-m4',
+    image: '/images/demo-shirt-2.jpg',
+    slotLabel: 'Hero Slide 01 — Sky Blue Embroidered Shirt',
   },
   {
     id: 'slide-2',
-    eyebrow: "FOVTY • MEN'S JACKET",
-    subtitle: 'Type-III Trucker Silhouette • Antique Brass Hardware',
-    title: 'VINTAGE WASH SELVEDGE JACKET',
-    priceInr: 7499,
-    productId: 'prod-m10',
-    slotLabel: 'Hero Slide 02 — Vintage Selvedge Jacket',
+    eyebrow: "FOVTY • MEN'S SHIRT",
+    subtitle: 'Crimson & Black Gingham • Hand-Finished Stitch Motif',
+    title: 'CRIMSON CHECKERED ATELIER SHIRT',
+    priceInr: 2699,
+    productId: 'prod-m5',
+    image: '/images/demo-shirt-1.jpg',
+    slotLabel: 'Hero Slide 02 — Crimson Checkered Shirt',
   },
   {
     id: 'slide-3',
     eyebrow: "FOVTY • MEN'S SHIRT",
-    subtitle: '2-Ply Giza Egyptian Cotton • Concealed Placket',
-    title: 'ARCHITECTURAL POPLIN SHIRT',
-    priceInr: 4299,
-    productId: 'prod-m4',
-    slotLabel: 'Hero Slide 03 — Architectural Poplin Shirt',
+    subtitle: 'Crimson Tartan Plaid • Embroidered Botanical Motif',
+    title: 'RED TARTAN EMBROIDERED SHIRT',
+    priceInr: 2799,
+    productId: 'prod-m6',
+    image: '/images/demo-shirt-3.jpg',
+    slotLabel: 'Hero Slide 03 — Red Tartan Shirt',
   },
   {
     id: 'slide-4',
-    eyebrow: "FOVTY • MEN'S T-SHIRT",
-    subtitle: '280GSM Extra-Long-Staple Supima • Boxy Modern Fit',
-    title: 'HEAVYWEIGHT SUPIMA CREWNECK',
-    priceInr: 2299,
-    productId: 'prod-m7',
-    slotLabel: 'Hero Slide 04 — Heavyweight Supima T-Shirt',
+    eyebrow: "FOVTY • MEN'S SHIRT",
+    subtitle: 'Breathable Linen-Cotton Weave • Classic Gingham',
+    title: 'HERITAGE GINGHAM SHIRT EDIT',
+    priceInr: 2399,
+    productId: 'prod-m13',
+    image: '/images/demo-shirt-4.jpg',
+    slotLabel: 'Hero Slide 04 — Heritage Gingham Shirts',
   },
 ];
 

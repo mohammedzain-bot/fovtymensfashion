@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { BRAND, CURATED_CATEGORIES, HERO_SLIDES } from '../data/brand';
 import { PRODUCTS } from '../data/products';
-import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 
@@ -63,7 +62,6 @@ const TESTIMONIALS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const { formatPrice } = useStore();
   const [activeSlide, setActiveSlide] = useState(0);
   const categoryScrollRef = useRef<HTMLDivElement>(null);
 
@@ -91,50 +89,16 @@ export const HomePage: React.FC = () => {
     <div>
       {/* SECTION 1: Full-Bleed Hero Showcase Carousel */}
       <section className="relative h-[78vh] sm:h-[85vh] lg:h-[88vh] bg-white border-b border-[#DCE5F0] overflow-hidden">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 py-10">
-          {/* Left Editorial Copy */}
-          <div className="lg:col-span-6 z-10 space-y-4 sm:space-y-5">
-            <div className="flex items-center space-x-3">
-              <span className="font-mono text-xs font-bold text-[#0F2942]">
-                {String(activeSlide + 1).padStart(2, '0')} /{' '}
-                {String(HERO_SLIDES.length).padStart(2, '0')}
-              </span>
-              <span className="h-[1px] w-8 bg-neutral-300" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#71717A] font-semibold">
-                {currentSlide.eyebrow}
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm text-[#71717A] font-medium">
-              {currentSlide.subtitle}
-            </p>
-
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-[#0F2942] tracking-tight leading-[1.08]">
-              {currentSlide.title}
-            </h1>
-
-            <div className="flex items-center space-x-5 pt-2">
-              <span className="font-mono text-lg sm:text-xl font-bold text-[#0F2942]">
-                {formatPrice(currentSlide.priceInr)}
-              </span>
-              <Link
-                to={`/products/${currentSlide.productId}`}
-                className="bg-[#0F2942] hover:bg-[#1E3A8A] text-white px-6 py-3.5 font-serif text-xs font-bold uppercase tracking-widest inline-flex items-center space-x-2 transition-colors"
-              >
-                <span>VIEW PIECE</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Hero Photo Slot */}
-          <div className="lg:col-span-6 h-[38vh] sm:h-[50vh] lg:h-[68vh] relative">
-            <ImagePlaceholder
-              alt={currentSlide.title}
-              label={currentSlide.slotLabel}
-            />
-          </div>
-        </div>
+        <Link
+          to={`/products/${currentSlide.productId}`}
+          className="block w-full h-full"
+          aria-label={currentSlide.title}
+        >
+          <ImagePlaceholder
+            alt={currentSlide.title}
+            label={currentSlide.slotLabel}
+          />
+        </Link>
 
         {/* Prev / Next Controls */}
         <button

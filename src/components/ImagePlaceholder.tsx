@@ -25,7 +25,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
       <img
         src={src}
         alt={alt}
-        className={`w-full h-full object-cover ${className}`}
+        className={`w-full h-full ${className || 'object-cover'}`}
       />
     );
   }

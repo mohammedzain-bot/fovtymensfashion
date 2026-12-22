@@ -41,9 +41,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [wishlist, setWishlist] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('fovty_wishlist');
-      return saved ? JSON.parse(saved) : ['prod-m1', 'prod-m7'];
+      return saved ? JSON.parse(saved) : ['prod-m4', 'prod-m5'];
     } catch {
-      return ['prod-m1', 'prod-m7'];
+      return ['prod-m4', 'prod-m5'];
     }
   });
   const [isCartOpen, setIsCartOpen] = useState(false);

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   MessageCircle,
 } from 'lucide-react';
-import { BRAND, CURATED_CATEGORIES, HERO_SLIDES } from '../data/brand';
+import { BRAND, HERO_SLIDES } from '../data/brand';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
@@ -45,25 +45,24 @@ const TESTIMONIALS = [
     name: 'Arjun Menon',
     location: 'Panampilly Nagar, Kochi',
     quote:
-      'The 14oz raw selvedge jeans have an unmatched taper and weight. The chain-stitched hem and oxidized copper rivets feel genuinely bespoke.',
+      'The sky blue embroidered poplin shirt has an unmatched fit and crispness. Breathable all day in Kochi weather.',
   },
   {
     name: 'Rohan Nair',
     location: 'Indiranagar, Bengaluru',
     quote:
-      'Ordered the Egyptian Poplin Shirt and Navy Pleated Chinos. Delivered within 48 hours with crisp tailoring and zero alterations needed.',
+      'Ordered the Crimson Checkered Shirt and Heritage Gingham Shirt. Delivered within 48 hours with zero alterations needed.',
   },
   {
     name: 'Vikramaditya S.',
     location: 'Bandra West, Mumbai',
     quote:
-      'Seamless WhatsApp Concierge sizing advice. The Supima boxy t-shirt and Type-III denim jacket have become staples in my weekly rotation.',
+      'Seamless WhatsApp Concierge sizing advice. The Red Tartan Embroidered Shirt has become a staple in my weekend rotation.',
   },
 ];
 
 export const HomePage: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const categoryScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -76,14 +75,6 @@ export const HomePage: React.FC = () => {
   const featuredProducts = PRODUCTS.filter((p) => p.isFeatured).slice(0, 4);
   const newArrivals = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4);
   const bestSellers = PRODUCTS.filter((p) => p.isBestseller).slice(0, 4);
-
-  const scrollCategories = (dir: 'left' | 'right') => {
-    if (!categoryScrollRef.current) return;
-    categoryScrollRef.current.scrollBy({
-      left: dir === 'left' ? -340 : 340,
-      behavior: 'smooth',
-    });
-  };
 
   return (
     <div>
@@ -122,7 +113,7 @@ export const HomePage: React.FC = () => {
           <ChevronRight className="w-4 h-4" />
         </button>
 
-        {/* 7 Bar Indicators */}
+        {/* 4 Bar Indicators */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center space-x-2 z-20">
           {HERO_SLIDES.map((slide, idx) => (
             <button
@@ -162,87 +153,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 3: Curated Clothing Categories Carousel */}
-      <section className="py-12 sm:py-24 bg-white border-b border-[#DCE5F0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#71717A] font-semibold">
-                THE 2026 REPERTOIRE
-              </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#0F2942] mt-1.5">
-                Men&apos;s Essentials
-              </h2>
-              <p className="text-xs sm:text-sm text-[#71717A] mt-2 max-w-xl">
-                Four focused men&apos;s collections: Shirt, Pants, T-Shirt, and Jacket—tailored in Japanese selvedge, Giza cotton, and Belgian linen.
-              </p>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="hidden sm:flex items-center space-x-1.5">
-                <button
-                  type="button"
-                  onClick={() => scrollCategories('left')}
-                  aria-label="Scroll categories left"
-                  className="p-2 border border-[#DCE5F0] hover:border-[#0F2942] cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollCategories('right')}
-                  aria-label="Scroll categories right"
-                  className="p-2 border border-[#DCE5F0] hover:border-[#0F2942] cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-              <Link
-                to="/shop"
-                className="text-xs font-bold uppercase tracking-widest text-[#0F2942] hover:underline whitespace-nowrap"
-              >
-                EXPLORE ALL CLOTHING &gt;
-              </Link>
-            </div>
-          </div>
-
-          <div
-            ref={categoryScrollRef}
-            className="flex space-x-5 overflow-x-auto no-scrollbar pb-2"
-          >
-            {CURATED_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/shop?category=${encodeURIComponent(cat.filterCategory)}`}
-                className="w-72 sm:w-80 shrink-0 border border-[#DCE5F0] bg-white group hover:border-[#0F2942] transition-colors flex flex-col"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-[#F7FAFC]">
-                  <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
-                    <ImagePlaceholder alt={cat.title} label={cat.slotLabel} />
-                  </div>
-                </div>
-                <div className="p-5 border-t border-[#E8EEF6] flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#71717A] font-semibold">
-                      {cat.eyebrow}
-                    </p>
-                    <h3 className="font-serif text-lg font-bold text-[#0F2942] mt-1">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-[#71717A] mt-0.5 line-clamp-1">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                  <span className="w-9 h-9 rounded-full border border-[#DCE5F0] group-hover:bg-[#0F2942] group-hover:text-white group-hover:border-[#0F2942] flex items-center justify-center shrink-0 transition-colors">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Featured Pieces (4-Col Grid) */}
+      {/* SECTION 3: Featured Pieces (4-Col Grid) */}
       <section className="py-16 sm:py-20 bg-[#F4F7FB] border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -254,7 +165,7 @@ export const HomePage: React.FC = () => {
                 Featured Garments
               </h2>
               <p className="text-xs sm:text-sm text-[#71717A] mt-2 max-w-xl">
-                Hand-selected pieces showcasing extraordinary fabric weight, rope-dyed indigo depth, and architectural tailoring.
+                Hand-selected pieces showcasing extraordinary fabric weight, crisp poplin weaves, and architectural tailoring.
               </p>
             </div>
             <Link
@@ -273,7 +184,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 5: New Arrivals (4-Col Grid) */}
+      {/* SECTION 4: New Arrivals (4-Col Grid) */}
       <section className="py-16 sm:py-20 bg-white border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -285,11 +196,11 @@ export const HomePage: React.FC = () => {
                 New Arrivals
               </h2>
               <p className="text-xs sm:text-sm text-[#71717A] mt-2 max-w-xl">
-                Recently tailored pieces featuring our newest Japanese selvedge weaves, Belgian flax linens, and heavyweight cottons.
+                Recently tailored pieces featuring our newest embroidered poplins, tartan twills, and breathable gingham weaves.
               </p>
             </div>
             <Link
-              to="/shop?category=New%20Arrivals"
+              to="/shop"
               className="text-xs font-bold uppercase tracking-widest text-[#0F2942] hover:underline whitespace-nowrap"
             >
               VIEW ALL RELEASES &gt;
@@ -304,14 +215,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 6: Atelier Craftsmanship Editorial Split Banner */}
+      {/* SECTION 5: Atelier Craftsmanship Editorial Split Banner */}
       <section className="py-16 sm:py-24 bg-white border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 relative">
-            <div className="aspect-[4/3] sm:aspect-[16/10] overflow-hidden shadow-md">
+            <div className="aspect-[4/3] sm:aspect-[16/10] overflow-hidden shadow-md bg-[#F7FAFC]">
               <ImagePlaceholder
-                alt="FOVTY Workshop"
-                label="Editorial Banner — Denim & Tailoring Atelier"
+                src="/images/demo-shirt-4.jpg"
+                alt="FOVTY Atelier Shirt Craftsmanship"
+                className="object-cover object-center"
               />
             </div>
             <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-md border border-[#DCE5F0] p-4">
@@ -319,7 +231,7 @@ export const HomePage: React.FC = () => {
                 ATELIER WORKSHOP • KOCHI
               </p>
               <p className="font-serif text-sm font-bold text-[#0F2942] mt-0.5">
-                Union Special Chain-Stitching &amp; Custom Bespoke Tailoring
+                Single-Needle Tailoring &amp; Breathable Natural Weaves
               </p>
             </div>
           </div>
@@ -329,39 +241,39 @@ export const HomePage: React.FC = () => {
               MANUFACTURE DISCIPLINE
             </p>
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#0F2942] leading-tight">
-              Engineering Drape &amp; Indigo Depth at 14 Ounces.
+              Engineering Drape &amp; Detail for Everyday Wear.
             </h2>
             <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed">
-              Every garment in the {BRAND.name} vault is cut in small numbered runs from shuttle-loom Japanese selvedge denim, 2-ply Giza Egyptian cotton, and breathable Belgian linen—tailored for men across India.
+              Every garment in the {BRAND.name} vault is cut in small numbered runs from breathable Giza Egyptian cotton, yarn-dyed gingham, and linen-cotton blends—tailored for men across India.
             </p>
 
             <div className="grid grid-cols-2 gap-6 py-4 border-y border-[#DCE5F0]">
               <div>
-                <p className="font-mono text-2xl font-bold text-[#0F2942]">14 OZ</p>
+                <p className="font-mono text-2xl font-bold text-[#0F2942]">100%</p>
                 <p className="text-xs text-[#71717A] mt-1">
-                  Rope-Dyed Shuttle-Loom Selvedge
+                  Natural Combed Cotton &amp; Linen
                 </p>
               </div>
               <div>
-                <p className="font-mono text-2xl font-bold text-[#0F2942]">480 GSM</p>
+                <p className="font-mono text-2xl font-bold text-[#0F2942]">22 SPI</p>
                 <p className="text-xs text-[#71717A] mt-1">
-                  Combed Loopback French Terry
+                  Single-Needle Atelier Stitching
                 </p>
               </div>
             </div>
 
             <Link
-              to="/shop?category=Jacket"
+              to="/shop?category=Shirt"
               className="inline-flex items-center space-x-2.5 bg-[#0F2942] hover:bg-[#1E3A8A] text-white px-7 py-4 font-serif text-xs font-bold uppercase tracking-widest transition-colors"
             >
-              <span>EXPLORE JACKETS &amp; DENIM</span>
+              <span>EXPLORE SHIRT COLLECTION</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: Best Sellers (4-Col Grid) */}
+      {/* SECTION 6: Best Sellers (4-Col Grid) */}
       <section className="py-16 sm:py-20 bg-[#F4F7FB] border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -373,7 +285,7 @@ export const HomePage: React.FC = () => {
                 Best Sellers
               </h2>
               <p className="text-xs sm:text-sm text-[#71717A] mt-2 max-w-xl">
-                Our most sought-after men&apos;s shirts, pants, t-shirts, and jackets loved across India.
+                Our most sought-after men&apos;s shirts loved across India.
               </p>
             </div>
             <Link
@@ -392,7 +304,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 8: Patron Verifications / Testimonials */}
+      {/* SECTION 7: Patron Verifications / Testimonials */}
       <section className="py-16 sm:py-20 bg-white border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -439,18 +351,18 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 9: Private Concierge CTA */}
+      {/* SECTION 8: Private Concierge CTA */}
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center space-y-5">
           <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#71717A] font-semibold">
             {BRAND.name} CONCIERGE
           </p>
           <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#0F2942]">
-            Private Styling &amp; Custom Hemming
+            Private Styling &amp; Sizing Support
           </h2>
           <div className="w-12 h-[2px] bg-[#0F2942] mx-auto" />
           <p className="text-xs sm:text-sm text-[#71717A] max-w-xl mx-auto leading-relaxed">
-            Require bespoke sizing guidance, Union Special chain-stitch hemming, or wardrobe advice? Connect directly with our Kochi atelier stylists.
+            Require bespoke sizing guidance or wardrobe advice? Connect directly with our Kochi atelier stylists.
           </p>
           <div className="pt-2">
             <a
